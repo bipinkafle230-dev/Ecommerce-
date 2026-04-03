@@ -1,0 +1,17 @@
+ecommerce/
+├── index.html          # Home page
+├── products.html       # Product catalog
+├── categories.html     # Category browsing
+├── blogs.html         # Blog section
+├── vouchers.html      # Discount vouchers
+├── posters.html       # Brand materials
+├── about.html         # About us page
+├── css/
+│   └── style.css      # Global styles
+├── js/
+│   └── app.js         # Application logic
+└── ../plus projects/  # PHP backend
+    ├── db_connect.php
+    ├── backendsignup.php
+    ├── backendlogin.php
+    └── ...

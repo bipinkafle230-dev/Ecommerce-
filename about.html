@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NEON-X E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@100;400;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2 class="cart-title">YOUR CART</h2>
+        </div>
+        <div class="cart-list" id="cart-list">
+            <p style="opacity: 0.5; text-align: center; padding: 40px;">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="cart-checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-nav">
+        <div class="logo">NEON-X</div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="categories.html" class="nav-link">Categories</a>
+            <a href="blogs.html" class="nav-link">Blog</a>
+            <a href="posters.html" class="nav-link">Posters</a>
+            <a href="vouchers.html" class="nav-link">Vouchers</a>
+            <a href="about.html" class="nav-link active">About</a>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-input" placeholder="Search...">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+        </div>
+
+        <div class="action-buttons">
+            <div class="icon-btn" id="theme-toggle">
+                <i class="ph ph-moon" id="theme-icon"></i>
+            </div>
+            <div class="icon-btn" id="cart-toggle">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-count" id="cart-count" style="display: none;">0</span>
+            </div>
+            <a href="../plus projects/login.php" class="btn btn-ghost">Login</a>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="section" style="padding-top: 120px;">
+        <div class="container">
+            <div class="grid grid-2" style="align-items: center;">
+                <div>
+                    <h1>About <span class="gradient-text">NEON-X</span></h1>
+                    <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9;">
+                        Revolutionizing e-commerce through innovative technology, exceptional design,
+                        and unparalleled customer experiences.
+                    </p>
+                    <div style="display: flex; gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--accent);">220+</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Products</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--accent);">50K+</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Happy Customers</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--accent);">5</div>
+                            <div style="opacity: 0.7; font-size: 0.9rem;">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=600&h=400" alt="NEON-X Team" style="width: 100%; border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 255, 136, 0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Our <span class="gradient-text">Story</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    From humble beginnings to industry leaders, discover how NEON-X became synonymous
+                    with innovation and excellence in e-commerce.
+                </p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card animate-item">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: black; font-size: 2rem;">🚀</div>
+                        <h3>2021 - The Beginning</h3>
+                    </div>
+                    <p style="opacity: 0.8;">
+                        Founded by a team of passionate tech enthusiasts, NEON-X started as a small
+                        online store focused on cutting-edge gadgets and innovative technology solutions.
+                    </p>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: black; font-size: 2rem;">📈</div>
+                        <h3>2023 - Rapid Growth</h3>
+                    </div>
+                    <p style="opacity: 0.8;">
+                        Through strategic partnerships and customer-focused innovation, we expanded
+                        our product catalog and established ourselves as a trusted name in tech retail.
+                    </p>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: black; font-size: 2rem;">🌟</div>
+                        <h3>2026 - Industry Leaders</h3>
+                    </div>
+                    <p style="opacity: 0.8;">
+                        Today, NEON-X represents the future of e-commerce, combining advanced technology
+                        with exceptional customer service to deliver unparalleled shopping experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Our <span class="gradient-text">Values</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    The principles that guide everything we do and shape our commitment to excellence.
+                </p>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">💡</div>
+                    <h3>Innovation</h3>
+                    <p style="opacity: 0.7;">
+                        Constantly pushing boundaries and embracing new technologies to deliver
+                        cutting-edge solutions.
+                    </p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🤝</div>
+                    <h3>Customer First</h3>
+                    <p style="opacity: 0.7;">
+                        Every decision we make is guided by our commitment to exceptional
+                        customer experiences.
+                    </p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🔒</div>
+                    <h3>Trust & Security</h3>
+                    <p style="opacity: 0.7;">
+                        Building lasting relationships through transparency, security,
+                        and reliable service.
+                    </p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🌍</div>
+                    <h3>Sustainability</h3>
+                    <p style="opacity: 0.7;">
+                        Committed to environmentally responsible practices and
+                        sustainable business operations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Meet Our <span class="gradient-text">Team</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    The talented individuals behind NEON-X who make innovation happen every day.
+                </p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&h=300" alt="CEO" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>Alex Chen</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">CEO & Founder</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Visionary leader with 10+ years in tech innovation and e-commerce transformation.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=300&h=300" alt="CTO" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>Sarah Johnson</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">CTO</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Technology expert specializing in scalable systems and user experience design.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-github-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=300&h=300" alt="CMO" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>Michael Rodriguez</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Head of Marketing</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Marketing strategist driving brand growth and customer engagement initiatives.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-instagram-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=300&h=300" alt="COO" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>Emily Watson</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Chief Operations Officer</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Operations expert with 8+ years optimizing supply chains and customer logistics.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-envelope-simple" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&h=300" alt="CFO" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>James Patterson</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Chief Financial Officer</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Finance leader responsible for sustainable growth and strategic investments.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&h=300" alt="Head of Design" style="width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover;">
+                    <h3>Jessica Lee</h3>
+                    <p style="color: var(--accent); margin-bottom: 15px;">Head of Design</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">
+                        Creative director focused on beautiful, intuitive, and accessible user interfaces.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <i class="ph ph-linkedin-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-dribbble-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose NEON-X -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Why Choose <span class="gradient-text">NEON-X</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    What sets us apart in the e-commerce industry and why customers trust us.
+                </p>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">⚡</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Lightning-Fast Shipping</h3>
+                            <p style="opacity: 0.7;">Same-day delivery available in selected areas with real-time tracking updates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">🔐</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Secure Payments</h3>
+                            <p style="opacity: 0.7;">Bank-level encryption and multiple payment methods for safe transactions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">💰</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Best Price Guarantee</h3>
+                            <p style="opacity: 0.7;">Competitive pricing with price-match guarantee and frequent promotional offers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">👥</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">24/7 Support</h3>
+                            <p style="opacity: 0.7;">Round-the-clock customer support via chat, email, and phone in multiple languages.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">🔄</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Hassle-Free Returns</h3>
+                            <p style="opacity: 0.7;">30-day return policy with free return shipping on all eligible products.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;">
+                        <div style="font-size: 2rem;">🎁</div>
+                        <div>
+                            <h3 style="margin-bottom: 10px;">Loyalty Rewards</h3>
+                            <p style="opacity: 0.7;">Earn points on every purchase and redeem for exclusive discounts and gifts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Customer <span class="gradient-text">Love</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    Hear from our satisfied customers about their experiences with NEON-X.
+                </p>
+            </div>
+
+            <div class="grid grid-3">
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "Amazing selection of products and the delivery was incredibly fast! NEON-X has become my go-to online store for all tech purchases."
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">Sarah Mitchell</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "The customer service team was incredibly helpful when I had questions. They responded quickly and solved my issue within minutes!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">David Chen</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "Price is unbeatable! I compared with other stores and NEON-X always has the best deals. Plus, my loyalty points add up quickly!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">Jennifer Lee</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "Website is sleek and easy to navigate. Finding products is a breeze, and checkout is super smooth. Highly recommend!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">Marcus Thompson</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "Returned a product due to my mistake, and NEON-X processed the return perfectly with a refund within 48 hours. Excellent!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">Amanda Rodriguez</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card animate-item">
+                    <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="ph ph-star-fill" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <p style="margin-bottom: 20px; opacity: 0.8;">
+                        "I'm a regular customer now. The variety of products is endless, and I always find exactly what I'm looking for. Love it!"
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=50&h=50" alt="Customer" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 500; font-size: 0.95rem;">Robert Kim</div>
+                            <div style="opacity: 0.6; font-size: 0.85rem;">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Achievements -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h2>Awards & <span class="gradient-text">Recognition</span></h2>
+                <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                    Industry recognition and achievements that validate our commitment to excellence.
+                </p>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🏆</div>
+                    <h3 style="margin-bottom: 10px;">Best E-Commerce</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Platform 2025</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Tech Innovation Awards</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">⭐</div>
+                    <h3 style="margin-bottom: 10px;">Customer Choice</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Award Winner</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">4.9/5 Stars - 50K+ Reviews</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🔒</div>
+                    <h3 style="margin-bottom: 10px;">ISO 27001</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Security Certified</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Enterprise-Grade Protection</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🌱</div>
+                    <h3 style="margin-bottom: 10px;">Carbon Neutral</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Certified 2024</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Green Business Initiative</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🚀</div>
+                    <h3 style="margin-bottom: 10px;">Fastest Growing</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Startup 2024</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Tech Crunch Top 100</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">💚</div>
+                    <h3 style="margin-bottom: 10px;">Best Workplace</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">2025</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Great Place to Work</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">📱</div>
+                    <h3 style="margin-bottom: 10px;">Best Mobile App</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">2025</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">App Store Excellence</p>
+                </div>
+
+                <div class="card animate-item" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">🎓</div>
+                    <h3 style="margin-bottom: 10px;">Industry Leaders</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Partner</p>
+                    <p style="opacity: 0.6; font-size: 0.85rem;">Multiple Universities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="card" style="text-align: center; padding: 80px 40px;">
+                <h2>Get in <span class="gradient-text">Touch</span></h2>
+                <p style="max-width: 500px; margin: 0 auto 40px; opacity: 0.8;">
+                    Have questions about NEON-X? We'd love to hear from you.
+                    Reach out to our team for support, partnerships, or just to say hello.
+                </p>
+
+                <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 40px;">
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: black;">
+                            <i class="ph ph-envelope" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div style="font-weight: 500;">Email Us</div>
+                        <div style="opacity: 0.7; font-size: 0.9rem;">hello@neon-x.com</div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: black;">
+                            <i class="ph ph-phone" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div style="font-weight: 500;">Call Us</div>
+                        <div style="opacity: 0.7; font-size: 0.9rem;">+1 (555) 123-4567</div>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <div style="width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: black;">
+                            <i class="ph ph-map-pin" style="font-size: 1.5rem;"></i>
+                        </div>
+                        <div style="font-weight: 500;">Visit Us</div>
+                        <div style="opacity: 0.7; font-size: 0.9rem;">San Francisco, CA</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary">
+                    <i class="ph ph-paper-plane-tilt"></i>
+                    Send Message
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEON-X</h4>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">
+                        Revolutionizing e-commerce with cutting-edge technology and exceptional user experiences.
+                    </p>
+                    <div style="display: flex; gap: 15px;">
+                        <i class="ph ph-facebook-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-instagram-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-youtube-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="products.html" class="footer-link">Products</a>
+                        <a href="categories.html" class="footer-link">Categories</a>
+                        <a href="blogs.html" class="footer-link">Blog</a>
+                        <a href="vouchers.html" class="footer-link">Vouchers</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">Shipping Info</a>
+                        <a href="#" class="footer-link">Returns</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Cookie Policy</a>
+                        <a href="#" class="footer-link">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NEON-X. All rights reserved.</p>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Visa" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Mastercard" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="PayPal" style="opacity: 0.7;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

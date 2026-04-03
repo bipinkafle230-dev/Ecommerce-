@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posters & Media | NEON-X E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@100;400;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2 class="cart-title">YOUR CART</h2>
+        </div>
+        <div class="cart-list" id="cart-list">
+            <p style="opacity: 0.5; text-align: center; padding: 40px;">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="cart-checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-nav">
+        <div class="logo">NEON-X</div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="categories.html" class="nav-link">Categories</a>
+            <a href="blogs.html" class="nav-link">Blog</a>
+            <a href="posters.html" class="nav-link active">Posters</a>
+            <a href="vouchers.html" class="nav-link">Vouchers</a>
+            <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-input" placeholder="Search posters...">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+        </div>
+
+        <div class="action-buttons">
+            <div class="icon-btn" id="theme-toggle">
+                <i class="ph ph-moon" id="theme-icon"></i>
+            </div>
+            <div class="icon-btn" id="cart-toggle">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-count" id="cart-count" style="display: none;">0</span>
+            </div>
+            <a href="../plus projects/login.php" class="btn btn-ghost">Login</a>
+        </div>
+    </header>
+
+    <!-- Posters Hero -->
+    <section class="section" style="padding-top: 120px;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h1>Brand <span class="gradient-text">Posters</span></h1>
+                <p>Premium marketing materials and brand assets for your business</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poster Categories -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-4" id="poster-categories">
+                <div class="card poster-category-card animate-item" onclick="filterPosters('product')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">📱</div>
+                        <h3>Product Posters</h3>
+                        <p style="opacity: 0.7;">Showcase your latest tech products</p>
+                    </div>
+                </div>
+
+                <div class="card poster-category-card animate-item" onclick="filterPosters('brand')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🏷️</div>
+                        <h3>Brand Assets</h3>
+                        <p style="opacity: 0.7;">Company logos and brand materials</p>
+                    </div>
+                </div>
+
+                <div class="card poster-category-card animate-item" onclick="filterPosters('marketing')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">📢</div>
+                        <h3>Marketing</h3>
+                        <p style="opacity: 0.7;">Promotional and advertising materials</p>
+                    </div>
+                </div>
+
+                <div class="card poster-category-card animate-item" onclick="filterPosters('events')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🎪</div>
+                        <h3>Event Posters</h3>
+                        <p style="opacity: 0.7;">Event announcements and promotions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Poster Gallery -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Poster <span class="gradient-text">Gallery</span></h2>
+
+            <div class="grid grid-3" id="poster-gallery">
+                <!-- Posters will be loaded by JavaScript -->
+            </div>
+
+            <!-- Download Modal -->
+            <div id="poster-modal" style="
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 3000;
+                display: none;
+                align-items: center;
+                justify-content: center;
+            ">
+                <div style="
+                    max-width: 90vw;
+                    max-height: 90vh;
+                    position: relative;
+                ">
+                    <img id="modal-image" src="" alt="" style="max-width: 100%; max-height: 100%; border-radius: 16px;">
+                    <button onclick="closeModal()" style="
+                        position: absolute;
+                        top: -15px;
+                        right: -15px;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        background: var(--accent);
+                        color: black;
+                        border: none;
+                        font-size: 1.2rem;
+                        cursor: pointer;
+                    ">×</button>
+                    <div style="
+                        position: absolute;
+                        bottom: 20px;
+                        left: 20px;
+                        right: 20px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    ">
+                        <div>
+                            <h3 id="modal-title" style="color: white; margin-bottom: 5px;"></h3>
+                            <p id="modal-description" style="color: rgba(255,255,255,0.7); font-size: 0.9rem;"></p>
+                        </div>
+                        <button class="btn btn-primary" onclick="downloadPoster()">
+                            <i class="ph ph-download"></i>
+                            Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Poster Request -->
+    <section class="section">
+        <div class="container">
+            <div class="grid grid-2">
+                <div>
+                    <h2>Custom <span class="gradient-text">Posters</span></h2>
+                    <p style="margin-bottom: 30px; opacity: 0.8;">
+                        Need a custom poster designed for your specific needs? We offer professional design services
+                        tailored to your brand and requirements.
+                    </p>
+
+                    <div style="space-y: 20px;">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">✓</div>
+                            <div>
+                                <h4>Professional Design</h4>
+                                <p style="opacity: 0.7; font-size: 0.9rem;">Expert designers with years of experience</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">✓</div>
+                            <div>
+                                <h4>Brand Consistency</h4>
+                                <p style="opacity: 0.7; font-size: 0.9rem;">Maintain your brand identity across all materials</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">✓</div>
+                            <div>
+                                <h4>Multiple Formats</h4>
+                                <p style="opacity: 0.7; font-size: 0.9rem;">Available in print-ready and digital formats</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="margin-top: 30px;">
+                        <i class="ph ph-envelope"></i>
+                        Request Custom Design
+                    </button>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 20px;">Design Specifications</h3>
+                        <div style="space-y: 15px;">
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border);">
+                                <span>Standard Sizes</span>
+                                <span>A4, A3, A2, Custom</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border);">
+                                <span>File Formats</span>
+                                <span>PDF, JPG, PNG, AI</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border);">
+                                <span>Resolution</span>
+                                <span>300 DPI Print Ready</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border);">
+                                <span>Turnaround</span>
+                                <span>3-5 Business Days</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                                <span>Revisions</span>
+                                <span>Up to 3 Included</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage Guidelines -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Usage <span class="gradient-text">Guidelines</span></h2>
+
+            <div class="grid grid-3">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">📋</div>
+                    <h3>Brand Guidelines</h3>
+                    <p style="opacity: 0.7;">
+                        Follow our brand guidelines when using NEON-X posters and materials to maintain consistency.
+                    </p>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">🖨️</div>
+                    <h3>Print Specifications</h3>
+                    <p style="opacity: 0.7;">
+                        Use high-quality printing services and maintain proper color profiles for best results.
+                    </p>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">📄</div>
+                    <h3>License Terms</h3>
+                    <p style="opacity: 0.7;">
+                        Review our licensing terms before using or distributing NEON-X brand materials.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEON-X</h4>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">
+                        Revolutionizing e-commerce with cutting-edge technology and exceptional user experiences.
+                    </p>
+                    <div style="display: flex; gap: 15px;">
+                        <i class="ph ph-facebook-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-instagram-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-youtube-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="products.html" class="footer-link">Products</a>
+                        <a href="blogs.html" class="footer-link">Blog</a>
+                        <a href="vouchers.html" class="footer-link">Vouchers</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">Shipping Info</a>
+                        <a href="#" class="footer-link">Returns</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Cookie Policy</a>
+                        <a href="#" class="footer-link">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NEON-X. All rights reserved.</p>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Visa" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Mastercard" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="PayPal" style="opacity: 0.7;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Poster data
+        const posters = [
+            {
+                id: 1,
+                title: "NEON-X Product Launch",
+                category: "product",
+                image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=400&h=600",
+                description: "Premium product showcase poster for new releases"
+            },
+            {
+                id: 2,
+                title: "Brand Identity Kit",
+                category: "brand",
+                image: "https://images.unsplash.com/photo-1634986666676-ec8fd927c23d?auto=format&fit=crop&w=400&h=600",
+                description: "Complete brand assets and logo variations"
+            },
+            {
+                id: 3,
+                title: "Seasonal Sale Banner",
+                category: "marketing",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&h=600",
+                description: "Eye-catching promotional materials for sales"
+            },
+            {
+                id: 4,
+                title: "Tech Conference Poster",
+                category: "events",
+                image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=400&h=600",
+                description: "Event announcements and conference promotions"
+            },
+            {
+                id: 5,
+                title: "Wearables Collection",
+                category: "product",
+                image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=400&h=600",
+                description: "Showcase poster for smart wearables line"
+            },
+            {
+                id: 6,
+                title: "Logo Variations Pack",
+                category: "brand",
+                image: "https://images.unsplash.com/photo-1626785774625-0b1c9ab5918a?auto=format&fit=crop&w=400&h=600",
+                description: "Multiple logo formats for different uses"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderPosters(filter = 'all') {
+            const gallery = document.getElementById('poster-gallery');
+            const filteredPosters = filter === 'all' ? posters : posters.filter(p => p.category === filter);
+
+            gallery.innerHTML = filteredPosters.map(poster => `
+                <div class="card poster-item animate-item" onclick="openModal(${poster.id})">
+                    <div style="position: relative; overflow: hidden; border-radius: 16px;">
+                        <img src="${poster.image}" alt="${poster.title}" style="width: 100%; height: 300px; object-fit: cover; transition: transform 0.3s ease;">
+                        <div style="position: absolute; inset: 0; background: rgba(0, 255, 136, 0.1); opacity: 0; transition: opacity 0.3s ease;"></div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <h3 style="margin-bottom: 10px;">${poster.title}</h3>
+                        <p style="opacity: 0.7; font-size: 0.9rem;">${poster.description}</p>
+                        <div style="margin-top: 15px;">
+                            <span class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 12px;">${poster.category}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPosters(category) {
+            currentFilter = category;
+            renderPosters(category);
+
+            // Update active category
+            document.querySelectorAll('.poster-category-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        function openModal(posterId) {
+            const poster = posters.find(p => p.id === posterId);
+            if (poster) {
+                document.getElementById('modal-image').src = poster.image;
+                document.getElementById('modal-title').textContent = poster.title;
+                document.getElementById('modal-description').textContent = poster.description;
+                document.getElementById('poster-modal').style.display = 'flex';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('poster-modal').style.display = 'none';
+        }
+
+        function downloadPoster() {
+            // In a real application, this would trigger a download
+            alert('Download functionality would be implemented here');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPosters();
+        });
+
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const posterItems = document.querySelectorAll('.poster-item');
+
+            posterItems.forEach(item => {
+                const title = item.querySelector('h3').textContent.toLowerCase();
+                const description = item.querySelector('p').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

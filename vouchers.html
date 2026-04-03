@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vouchers & Offers | NEON-X E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@100;400;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2 class="cart-title">YOUR CART</h2>
+        </div>
+        <div class="cart-list" id="cart-list">
+            <p style="opacity: 0.5; text-align: center; padding: 40px;">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="cart-checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-nav">
+        <div class="logo">NEON-X</div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="categories.html" class="nav-link">Categories</a>
+            <a href="blogs.html" class="nav-link">Blog</a>
+            <a href="posters.html" class="nav-link">Posters</a>
+            <a href="vouchers.html" class="nav-link active">Vouchers</a>
+            <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-input" placeholder="Search vouchers...">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+        </div>
+
+        <div class="action-buttons">
+            <div class="icon-btn" id="theme-toggle">
+                <i class="ph ph-moon" id="theme-icon"></i>
+            </div>
+            <div class="icon-btn" id="cart-toggle">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-count" id="cart-count" style="display: none;">0</span>
+            </div>
+            <a href="../plus projects/login.php" class="btn btn-ghost">Login</a>
+        </div>
+    </header>
+
+    <!-- Vouchers Hero -->
+    <section class="section" style="padding-top: 120px;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h1>Exclusive <span class="gradient-text">Vouchers</span></h1>
+                <p>Unlock amazing savings with our limited-time offers and discount codes</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Active Vouchers -->
+    <section class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Active <span class="gradient-text">Offers</span></h2>
+
+            <div class="grid grid-2" id="voucher-grid">
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">WELCOME50</h3>
+                        <p class="voucher-code">50% OFF</p>
+                        <p class="voucher-description">First-time customers get 50% off on all products. Valid for orders over $100.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('WELCOME50')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Expires: April 30, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">TECH20</h3>
+                        <p class="voucher-code">20% OFF</p>
+                        <p class="voucher-description">Save 20% on all tech accessories and wearables. Perfect for upgrading your gear.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('TECH20')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Expires: March 31, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">AUDIO15</h3>
+                        <p class="voucher-code">15% OFF</p>
+                        <p class="voucher-description">Special discount on premium audio equipment. Experience superior sound quality.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('AUDIO15')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Expires: April 15, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">BUNDLE25</h3>
+                        <p class="voucher-code">25% OFF</p>
+                        <p class="voucher-description">Buy any 2 products and get 25% off the second item. Mix and match categories.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('BUNDLE25')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Expires: May 1, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">FLASH30</h3>
+                        <p class="voucher-code">30% OFF</p>
+                        <p class="voucher-description">Flash sale! 30% off on selected gaming products. Limited time offer.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('FLASH30')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Expires: March 30, 2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voucher-card animate-item">
+                    <div style="text-align: center;">
+                        <h3 class="voucher-title">LOYALTY10</h3>
+                        <p class="voucher-code">$10 OFF</p>
+                        <p class="voucher-description">Loyalty reward for returning customers. $10 off orders over $75.</p>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyCode('LOYALTY10')">
+                                <i class="ph ph-copy"></i>
+                                Copy Code
+                            </button>
+                        </div>
+                        <div style="margin-top: 15px; opacity: 0.7; font-size: 0.8rem;">
+                            Valid for registered users
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use Vouchers -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">How to Use <span class="gradient-text">Vouchers</span></h2>
+
+            <div class="grid grid-3">
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">1️⃣</div>
+                    <h3>Choose Your Voucher</h3>
+                    <p style="opacity: 0.7;">Browse through our available offers and select the voucher that best fits your needs.</p>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">2️⃣</div>
+                    <h3>Copy the Code</h3>
+                    <p style="opacity: 0.7;">Click the "Copy Code" button to copy the voucher code to your clipboard.</p>
+                </div>
+
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 20px; opacity: 0.8;">3️⃣</div>
+                    <h3>Apply at Checkout</h3>
+                    <p style="opacity: 0.7;">Enter the code during checkout to automatically apply the discount to your order.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voucher Terms -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 style="text-align: center; margin-bottom: 40px;">Terms & <span class="gradient-text">Conditions</span></h2>
+
+                <div class="grid grid-2">
+                    <div>
+                        <h3 style="margin-bottom: 20px;">Eligibility</h3>
+                        <ul style="opacity: 0.8; line-height: 1.6;">
+                            <li>• Valid for online purchases only</li>
+                            <li>• Cannot be combined with other offers</li>
+                            <li>• One voucher per customer per order</li>
+                            <li>• Valid for registered users only (some offers)</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 20px;">Expiration</h3>
+                        <ul style="opacity: 0.8; line-height: 1.6;">
+                            <li>• Vouchers expire on the specified date</li>
+                            <li>• No extensions or renewals</li>
+                            <li>• Expired vouchers cannot be redeemed</li>
+                            <li>• Check expiration dates before purchase</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 20px;">Usage Limits</h3>
+                        <ul style="opacity: 0.8; line-height: 1.6;">
+                            <li>• Minimum order value may apply</li>
+                            <li>• Maximum discount limits may apply</li>
+                            <li>• Some vouchers exclude certain products</li>
+                            <li>• Shipping costs may not be discounted</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 style="margin-bottom: 20px;">Support</h3>
+                        <ul style="opacity: 0.8; line-height: 1.6;">
+                            <li>• Contact support for voucher issues</li>
+                            <li>• Keep voucher codes secure</li>
+                            <li>• Report lost codes immediately</li>
+                            <li>• Customer service available 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <h3>Get Exclusive Offers First</h3>
+                <p style="margin-bottom: 30px; opacity: 0.8;">
+                    Subscribe to receive exclusive voucher codes and special offers before anyone else
+                </p>
+                <div style="display: flex; gap: 15px; max-width: 400px; margin: 0 auto;">
+                    <input type="email" placeholder="Enter your email" style="flex: 1; padding: 12px; border-radius: 25px; border: 1px solid var(--border); background: var(--bg-dark); color: var(--text-dark);">
+                    <button class="btn btn-primary" style="border-radius: 25px;">Subscribe</button>
+                </div>
+                <p style="margin-top: 15px; opacity: 0.6; font-size: 0.8rem;">
+                    Unsubscribe at any time. No spam, ever.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEON-X</h4>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">
+                        Revolutionizing e-commerce with cutting-edge technology and exceptional user experiences.
+                    </p>
+                    <div style="display: flex; gap: 15px;">
+                        <i class="ph ph-facebook-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-instagram-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-youtube-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="products.html" class="footer-link">Products</a>
+                        <a href="blogs.html" class="footer-link">Blog</a>
+                        <a href="vouchers.html" class="footer-link">Vouchers</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">Shipping Info</a>
+                        <a href="#" class="footer-link">Returns</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Cookie Policy</a>
+                        <a href="#" class="footer-link">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NEON-X. All rights reserved.</p>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Visa" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Mastercard" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="PayPal" style="opacity: 0.7;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                // Show success notification
+                const notification = document.createElement('div');
+                notification.innerHTML = `
+                    <div style="
+                        position: fixed;
+                        top: 100px;
+                        right: 20px;
+                        background: var(--accent);
+                        color: black;
+                        padding: 15px 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                        z-index: 3000;
+                        transform: translateX(400px);
+                        transition: transform 0.4s ease;
+                        font-weight: 600;
+                    ">
+                        <i class="ph ph-check-circle" style="margin-right: 10px;"></i>
+                        Code "${code}" copied to clipboard!
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.firstElementChild.style.transform = 'translateX(0)';
+                }, 100);
+
+                setTimeout(() => {
+                    notification.firstElementChild.style.transform = 'translateX(400px)';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 400);
+                }, 3000);
+            });
+        }
+
+        // Search functionality for vouchers
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const vouchers = document.querySelectorAll('.voucher-card');
+
+            vouchers.forEach(voucher => {
+                const title = voucher.querySelector('.voucher-title').textContent.toLowerCase();
+                const description = voucher.querySelector('.voucher-description').textContent.toLowerCase();
+
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    voucher.style.display = 'block';
+                } else {
+                    voucher.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

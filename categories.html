@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | NEON-X E-Commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@100;400;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2 class="cart-title">YOUR CART</h2>
+        </div>
+        <div class="cart-list" id="cart-list">
+            <p style="opacity: 0.5; text-align: center; padding: 40px;">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="cart-checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="top-nav">
+        <div class="logo">NEON-X</div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="categories.html" class="nav-link active">Categories</a>
+            <a href="blogs.html" class="nav-link">Blog</a>
+            <a href="posters.html" class="nav-link">Posters</a>
+            <a href="about.html" class="nav-link">About</a>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-input" placeholder="Search categories...">
+            <i class="ph ph-magnifying-glass search-icon"></i>
+        </div>
+
+        <div class="action-buttons">
+            <div class="icon-btn" id="theme-toggle">
+                <i class="ph ph-moon" id="theme-icon"></i>
+            </div>
+            <div class="icon-btn" id="cart-toggle">
+                <i class="ph ph-shopping-bag"></i>
+                <span class="cart-count" id="cart-count" style="display: none;">0</span>
+            </div>
+            <a href="../plus projects/login.php" class="btn btn-ghost">Login</a>
+        </div>
+    </header>
+
+    <!-- Categories Hero -->
+    <section class="section" style="padding-top: 120px;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 80px;">
+                <h1>Product <span class="gradient-text">Categories</span></h1>
+                <p>Explore our diverse range of tech categories and find exactly what you need</p>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="grid grid-3" id="category-grid">
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Wearables')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">⌚</div>
+                        <h3>Wearables</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Smart watches, fitness trackers, and wearable tech</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">15+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Audio')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">🎧</div>
+                        <h3>Audio</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Headphones, speakers, and audio equipment</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">12+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Gaming')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">🎮</div>
+                        <h3>Gaming</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Gaming peripherals and accessories</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">18+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Smart Home')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">🏠</div>
+                        <h3>Smart Home</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">IoT devices and home automation</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">10+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Accessories')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">🔌</div>
+                        <h3>Accessories</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Cables, cases, and tech accessories</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">20+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Laptops')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">💻</div>
+                        <h3>Laptops</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">High-performance laptops and notebooks</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">8+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Phones')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">📱</div>
+                        <h3>Phones</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Smartphones and mobile devices</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">6+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-card card animate-item" onclick="app.filterByCategory('Tablets')">
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px; opacity: 0.8;">📱</div>
+                        <h3>Tablets</h3>
+                        <p style="opacity: 0.7; margin-bottom: 20px;">Tablets and portable computing devices</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: var(--accent); font-weight: 600;">5+ Products</span>
+                            <i class="ph ph-arrow-right" style="opacity: 0.5;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products by Category -->
+    <section class="section" style="background: var(--card-glass);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 60px;">Featured by <span class="gradient-text">Category</span></h2>
+
+            <div id="featured-by-category">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NEON-X</h4>
+                    <p style="opacity: 0.7; margin-bottom: 20px;">
+                        Revolutionizing e-commerce with cutting-edge technology and exceptional user experiences.
+                    </p>
+                    <div style="display: flex; gap: 15px;">
+                        <i class="ph ph-facebook-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-twitter-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-instagram-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                        <i class="ph ph-youtube-logo" style="cursor: pointer; opacity: 0.7;"></i>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="products.html" class="footer-link">Products</a>
+                        <a href="blogs.html" class="footer-link">Blog</a>
+                        <a href="vouchers.html" class="footer-link">Vouchers</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Help Center</a>
+                        <a href="#" class="footer-link">Shipping Info</a>
+                        <a href="#" class="footer-link">Returns</a>
+                        <a href="#" class="footer-link">Contact Us</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms of Service</a>
+                        <a href="#" class="footer-link">Cookie Policy</a>
+                        <a href="#" class="footer-link">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 NEON-X. All rights reserved.</p>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Visa" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="Mastercard" style="opacity: 0.7;">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=30&h=20&fit=crop" alt="PayPal" style="opacity: 0.7;">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load featured products by category
+            const categories = ['Wearables', 'Audio', 'Gaming', 'Smart Home'];
+            const featuredContainer = document.getElementById('featured-by-category');
+
+            categories.forEach(category => {
+                const categoryProducts = window.app.state.products
+                    .filter(p => p.category === category)
+                    .slice(0, 4);
+
+                if (categoryProducts.length > 0) {
+                    const categorySection = document.createElement('div');
+                    categorySection.innerHTML = `
+                        <h3 style="margin-bottom: 30px; text-align: center;">${category}</h3>
+                        <div class="product-grid" style="margin-bottom: 60px;">
+                            ${categoryProducts.map(product => `
+                                <div class="product-card animate-item" onclick="app.viewProduct(${product.id})">
+                                    <div class="product-image">
+                                        <img src="${product.image}" alt="${product.name}">
+                                        <div class="quick-actions">
+                                            <button class="action-btn" onclick="event.stopPropagation(); app.addToCart(${product.id})">
+                                                <i class="ph ph-shopping-cart"></i>
+                                            </button>
+                                            <button class="action-btn" onclick="event.stopPropagation(); app.addToWishlist(${product.id})">
+                                                <i class="ph ph-heart"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="product-info">
+                                        <div class="product-category">${product.category}</div>
+                                        <div class="product-name">${product.name}</div>
+                                        <div class="product-price">$${product.price}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    featuredContainer.appendChild(categorySection);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
